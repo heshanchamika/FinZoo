@@ -125,6 +125,78 @@ CREATE POLICY "Admin users can delete pets"
   );
 
 -- ============================================
+-- GUIDES TABLE (Guide Book)
+-- ============================================
+CREATE TABLE IF NOT EXISTS public.guides (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  title TEXT NOT NULL,
+  animal_species TEXT NOT NULL,
+  emoji TEXT DEFAULT '🐾',
+  summary TEXT,
+  cover_image TEXT,
+  sections JSONB NOT NULL DEFAULT '[]'::jsonb,
+  title_si TEXT,
+  summary_si TEXT,
+  sections_si JSONB NOT NULL DEFAULT '[]'::jsonb,
+  is_published BOOLEAN DEFAULT true,
+  created_by UUID REFERENCES public.profiles(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Safe column additions if guides table already existed
+ALTER TABLE public.guides ADD COLUMN IF NOT EXISTS title_si TEXT;
+ALTER TABLE public.guides ADD COLUMN IF NOT EXISTS summary_si TEXT;
+ALTER TABLE public.guides ADD COLUMN IF NOT EXISTS sections_si JSONB NOT NULL DEFAULT '[]'::jsonb;
+
+-- Enable Row Level Security
+ALTER TABLE public.guides ENABLE ROW LEVEL SECURITY;
+
+-- Drop existing policies if they exist
+DROP POLICY IF EXISTS "Published guides are viewable by everyone" ON public.guides;
+DROP POLICY IF EXISTS "Admin users can insert guides" ON public.guides;
+DROP POLICY IF EXISTS "Admin users can update guides" ON public.guides;
+DROP POLICY IF EXISTS "Admin users can delete guides" ON public.guides;
+
+-- Guides policies
+CREATE POLICY "Published guides are viewable by everyone"
+  ON public.guides FOR SELECT
+  USING (
+    is_published = true
+    OR EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE id = auth.uid() AND role = 'admin' AND is_approved = true
+    )
+  );
+
+CREATE POLICY "Admin users can insert guides"
+  ON public.guides FOR INSERT
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE id = auth.uid() AND role = 'admin' AND is_approved = true
+    )
+  );
+
+CREATE POLICY "Admin users can update guides"
+  ON public.guides FOR UPDATE
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE id = auth.uid() AND role = 'admin' AND is_approved = true
+    )
+  );
+
+CREATE POLICY "Admin users can delete guides"
+  ON public.guides FOR DELETE
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE id = auth.uid() AND role = 'admin' AND is_approved = true
+    )
+  );
+
+-- ============================================
 -- INDEXES for better performance
 -- ============================================
 CREATE INDEX IF NOT EXISTS idx_pets_species ON public.pets(species);
@@ -132,6 +204,8 @@ CREATE INDEX IF NOT EXISTS idx_pets_featured ON public.pets(featured) WHERE feat
 CREATE INDEX IF NOT EXISTS idx_pets_visible ON public.pets(is_visible) WHERE is_visible = true;
 CREATE INDEX IF NOT EXISTS idx_pets_in_stock ON public.pets(in_stock);
 CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
+CREATE INDEX IF NOT EXISTS idx_guides_species ON public.guides(animal_species);
+CREATE INDEX IF NOT EXISTS idx_guides_published ON public.guides(is_published) WHERE is_published = true;
 
 -- ============================================
 -- FUNCTIONS
@@ -178,6 +252,12 @@ CREATE TRIGGER set_pets_updated_at
 DROP TRIGGER IF EXISTS set_profiles_updated_at ON public.profiles;
 CREATE TRIGGER set_profiles_updated_at
   BEFORE UPDATE ON public.profiles
+  FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
+
+-- Trigger for guides updated_at
+DROP TRIGGER IF EXISTS set_guides_updated_at ON public.guides;
+CREATE TRIGGER set_guides_updated_at
+  BEFORE UPDATE ON public.guides
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();
 
 -- ============================================

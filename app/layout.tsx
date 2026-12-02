@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 import { PetsProvider } from '@/lib/pets-context'
+import { GuidesProvider } from '@/lib/guides-context'
 import { AuthProvider } from '@/lib/auth-context'
 import { LoaderProvider, LoaderURLListener } from '@/lib/loader-context'
 import { ThemeProvider } from '@/components/theme-provider'
@@ -140,15 +141,17 @@ export default function RootLayout({
           </Suspense>
           <AuthProvider>
             <PetsProvider>
-              <ThemeProvider
-                attribute="class"
-                defaultTheme="system"
-                enableSystem
-                disableTransitionOnChange
-              >
-                <GlobalLoader />
-                {children}
-              </ThemeProvider>
+              <GuidesProvider>
+                <ThemeProvider
+                  attribute="class"
+                  defaultTheme="system"
+                  enableSystem
+                  disableTransitionOnChange
+                >
+                  <GlobalLoader />
+                  {children}
+                </ThemeProvider>
+              </GuidesProvider>
             </PetsProvider>
           </AuthProvider>
         </LoaderProvider>

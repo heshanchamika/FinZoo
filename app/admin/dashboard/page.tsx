@@ -16,6 +16,7 @@ import {
   Filter,
   Plus,
   Users,
+  BookOpen,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -152,6 +153,16 @@ export default function AdminDashboard() {
                 <Plus className="h-4 w-4 sm:mr-2" />
                 <span className="hidden sm:inline">Add Pet</span>
               </Button>
+              <Link href="/admin/guides">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="border-border"
+                >
+                  <BookOpen className="h-4 w-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Guide Book</span>
+                </Button>
+              </Link>
               <Link href="/admin/users">
                 <Button
                   size="sm"

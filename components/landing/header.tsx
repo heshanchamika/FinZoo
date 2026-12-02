@@ -228,7 +228,7 @@ export function Header({ variant = 'default' }: HeaderProps) {
             )}
           </div>
 
-          <div ref={navLinksRef} className="hidden md:flex items-center gap-8 shrink-0">
+          <div ref={navLinksRef} className="hidden md:flex items-center gap-6 lg:gap-8 shrink-0">
             <Link
               href="/shop"
               className={`hover:text-primary transition-colors duration-200 font-medium ${variant === 'white' ? 'text-foreground' : isOverHero ? 'text-white' : 'text-muted-foreground'
@@ -258,6 +258,16 @@ export function Header({ variant = 'default' }: HeaderProps) {
             >
               Contact
             </button>
+            <Link
+              href="/guide-book"
+              className={`hover:text-primary transition-colors duration-200 font-medium whitespace-nowrap ${pathname?.startsWith('/guide-book')
+                ? 'text-primary font-semibold'
+                : variant === 'white' ? 'text-foreground' : isOverHero ? 'text-white' : 'text-muted-foreground'
+                }`}
+              onClick={() => startLoading()}
+            >
+              Guide Book
+            </Link>
             <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 transition-all duration-200 hover:shadow-lg hover:shadow-primary/25">
               <Link href="/shop" onClick={() => startLoading()}>Browse All</Link>
             </Button>
@@ -377,6 +387,19 @@ export function Header({ variant = 'default' }: HeaderProps) {
                 }}
               >
                 Shop
+              </Link>
+              <Link
+                href="/guide-book"
+                className={`hover:text-primary transition-colors px-2 py-2 ${pathname?.startsWith('/guide-book')
+                  ? 'text-primary font-semibold'
+                  : variant === 'white' ? 'text-foreground' : isOverHero ? 'text-white' : 'text-muted-foreground'
+                  }`}
+                onClick={() => {
+                  setMobileMenuOpen(false)
+                  startLoading()
+                }}
+              >
+                Guide Book
               </Link>
               <button
                 onClick={() => scrollTo('featured')}

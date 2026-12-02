@@ -100,6 +100,56 @@ export interface Database {
           updated_at?: string
         }
       }
+      guides: {
+        Row: {
+          id: string
+          title: string
+          animal_species: string
+          emoji: string
+          summary: string | null
+          cover_image: string | null
+          sections: Json
+          title_si: string | null
+          summary_si: string | null
+          sections_si: Json
+          is_published: boolean
+          created_by: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          title: string
+          animal_species: string
+          emoji?: string
+          summary?: string | null
+          cover_image?: string | null
+          sections?: Json
+          title_si?: string | null
+          summary_si?: string | null
+          sections_si?: Json
+          is_published?: boolean
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          title?: string
+          animal_species?: string
+          emoji?: string
+          summary?: string | null
+          cover_image?: string | null
+          sections?: Json
+          title_si?: string | null
+          summary_si?: string | null
+          sections_si?: Json
+          is_published?: boolean
+          created_by?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
     }
   }
 }

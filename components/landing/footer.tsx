@@ -81,7 +81,7 @@ export function Footer() {
               <Input
                 type="email"
                 placeholder="Enter your email"
-                className="bg-accent border-border text-foreground placeholder:text-muted-foreground focus:border-primary"
+                className="bg-white border-accent text-foreground placeholder:text-muted-foreground focus:border-primary"
               />
               <Button className="bg-primary text-primary-foreground hover:bg-primary/90 shrink-0">
                 Subscribe
@@ -156,7 +156,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/guide-book"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Pet Care Tips
@@ -179,7 +179,7 @@ export function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  href="#"
+                  href="/shop"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Dogs
@@ -187,7 +187,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/shop"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Cats
@@ -195,7 +195,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/shop"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Fish & Aquatic
@@ -203,7 +203,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/shop"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Birds
@@ -211,7 +211,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="#"
+                  href="/shop"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Small Pets

@@ -37,7 +37,8 @@ export async function updateSession(request: NextRequest) {
 
   // Protect admin routes
   if ((request.nextUrl.pathname.startsWith('/admin/dashboard') ||
-    request.nextUrl.pathname.startsWith('/admin/users')) && !user) {
+    request.nextUrl.pathname.startsWith('/admin/users') ||
+    request.nextUrl.pathname.startsWith('/admin/guides')) && !user) {
     const url = request.nextUrl.clone()
     url.pathname = '/admin/login'
     return NextResponse.redirect(url)
